@@ -1,0 +1,1 @@
+scr_update_world_visual();

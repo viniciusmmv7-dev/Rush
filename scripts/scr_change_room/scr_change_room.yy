@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_change_room",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_change_room",
+  "parent":{
+    "name":"Coletaveis",
+    "path":"folders/Coletaveis.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

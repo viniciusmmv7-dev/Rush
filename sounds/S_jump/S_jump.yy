@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"S_jump",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.40494332,
+  "exportDir":"",
+  "name":"S_jump",
+  "parent":{
+    "name":"sons",
+    "path":"folders/Player/sons.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"S_jump.wav",
+  "volume":1.0,
+}

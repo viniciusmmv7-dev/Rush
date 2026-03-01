@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"S_dead",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.6754875,
+  "exportDir":"",
+  "name":"S_dead",
+  "parent":{
+    "name":"sons",
+    "path":"folders/Player/sons.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"S_dead.wav",
+  "volume":1.0,
+}

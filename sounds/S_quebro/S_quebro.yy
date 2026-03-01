@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"S_quebro",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.41564626,
+  "exportDir":"",
+  "name":"S_quebro",
+  "parent":{
+    "name":"Cenario 1 e 2",
+    "path":"folders/Cenario 1 e 2.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"S_quebro.wav",
+  "volume":1.0,
+}

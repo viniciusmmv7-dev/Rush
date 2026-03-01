@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"S_fases",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":91.40626,
+  "exportDir":"",
+  "name":"S_fases",
+  "parent":{
+    "name":"Transiçao",
+    "path":"folders/Transiçao.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"S_fases.wav",
+  "volume":0.16,
+}

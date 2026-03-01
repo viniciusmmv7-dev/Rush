@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"muda_room_transicao",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"muda_room_transicao",
+  "parent":{
+    "name":"Transiçao",
+    "path":"folders/Transiçao.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

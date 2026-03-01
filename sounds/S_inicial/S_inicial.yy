@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"S_inicial",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":51.41229,
+  "exportDir":"",
+  "name":"S_inicial",
+  "parent":{
+    "name":"Transiçao",
+    "path":"folders/Transiçao.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"S_inicial.wav",
+  "volume":0.16,
+}
