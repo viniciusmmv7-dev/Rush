@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"Spr_Tiles_World0",
   "bboxMode":0,
-  "bbox_bottom":448,
-  "bbox_left":125,
-  "bbox_right":764,
+  "bbox_bottom":577,
+  "bbox_left":124,
+  "bbox_right":766,
   "bbox_top":64,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"2994ad3f-b65a-4090-9c3b-072592e5a6ae","name":"2994ad3f-b65a-4090-9c3b-072592e5a6ae","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"e41aa556-372c-4ec2-82d1-54edfcdeea8a","name":"e41aa556-372c-4ec2-82d1-54edfcdeea8a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":1000,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"b09b13e7-6214-457e-83dc-6ebab551849e","blendMode":0,"displayName":"default","isLocked":false,"name":"b09b13e7-6214-457e-83dc-6ebab551849e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"74c8505d-ab07-4154-98e4-21fa336813d3","blendMode":0,"displayName":"default","isLocked":false,"name":"74c8505d-ab07-4154-98e4-21fa336813d3","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"Spr_Tiles_World0",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2994ad3f-b65a-4090-9c3b-072592e5a6ae","path":"sprites/Spr_Tiles_World0/Spr_Tiles_World0.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"1753606a-9233-477b-859c-4efbc532847e","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e41aa556-372c-4ec2-82d1-54edfcdeea8a","path":"sprites/Spr_Tiles_World0/Spr_Tiles_World0.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"be9d40f5-bbb0-476b-92c3-7298b81e19c6","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -30,7 +30,21 @@ if (is_dead)
 
     if (death_timer <= 0)
     {
-        room_restart();
+       if (global.checkpoint_x != -1)
+{
+    x = global.checkpoint_x;
+    y = global.checkpoint_y;
+
+    velh = 0;
+    velv = 0;
+
+    hp = max_hp;
+    is_dead = false;
+}
+else
+{
+    room_restart();
+}
     }
 
     exit;
@@ -73,136 +87,44 @@ if (em_dialogo)
     velv = 0;
 
     sprite_index = spr_player_idle;
-    image_speed = 0.2;
+    image_speed = 0.8;
 
     exit;
 }
+
 // ================= INPUT =================
-var key_left  = keyboard_check(vk_left)  || keyboard_check(ord("A"));
-var key_right = keyboard_check(vk_right) || keyboard_check(ord("D"));
+key_left  = keyboard_check(vk_left)  || keyboard_check(ord("A"));
+key_right = keyboard_check(vk_right) || keyboard_check(ord("D"));
+key_up    = keyboard_check(vk_up)    || keyboard_check(ord("W"));
+key_down  = keyboard_check(vk_down)  || keyboard_check(ord("S"));
+key_attack = keyboard_check_pressed(ord("K"));
 
-var key_jump_press   = keyboard_check_pressed(vk_space);
-var key_jump_hold    = keyboard_check(vk_space);
-var key_jump_release = keyboard_check_released(vk_space);
-var key_run = keyboard_check(vk_shift) || keyboard_check(ord("K"));
-var override_anim = false;
+key_jump_press   = keyboard_check_pressed(vk_space);
+key_jump_hold    = keyboard_check(vk_space);
+key_jump_release = keyboard_check_released(vk_space);
 
-
-// ================= PULO =================
-if (global.current_world == 0)
-{
-    // ===== PULO NORMAL =====
-    if (key_jump_press && chao && coyote_timer > 0)
-    {
-        velv = -jump_force;
-		 velv = -jump_force;
-          coyote_timer = 0; // evita pulo duplo
-		   audio_play_sound(S_jump, 1, false);
-		// Stretch ao sair do chão
-hit_target_x = 0.85;
-hit_target_y = 1.25;
-hit_timer = 8;
-    }
-}
-else
-{
-    // ===== PULO CARREGADO =====
-    
-    // Começa a carregar
-    if (key_jump_press && chao)
-    {
-        charging = true;
-        charge_time = 0;
-        velh *= 0.5; // opcional: leve freio ao carregar
-    }
-
-  // Enquanto segura
-if (charging && keyboard_check(vk_space))
-{
-    charge_time++;
-    charge_time = clamp(charge_time, 0, charge_max);
-
-sprite_index = spr_player_jumpchar;
-image_speed = 1;
-override_anim = true;
-}
-
-    // Soltou → executa pulo
-   if (charging && keyboard_check_released(vk_space))
-{
-    var t = charge_time / charge_max;
-    var jump_power = lerp(charge_min_jump, charge_max_jump, t);
-
-    velv = -jump_power;
-	 audio_play_sound(S_jump2, 1, false);
-// Stretch ao sair do chão
-hit_target_x = 0.85;
-hit_target_y = 1.25;
-hit_timer = 8;
-    charging = false;
-    charge_time = 0;
-
-sprite_index = spr_player_cup;
-image_index = 0;
-image_speed = 1;
-override_anim = true;
-}
-
-
-}
-// ================= TROCA DE MUNDO =================
-if (switch_cooldown > 0)
-    switch_cooldown--;
-
-if (keyboard_check_pressed(ord("E")) && can_switch && switch_cooldown <= 0)
-{
-    global.current_world = 1 - global.current_world;
-
-    switch_cooldown = 15;
-    scr_glitch_effect();
-
-    scr_update_world_visual();
-}
-
-// ================= CHECAR CHÃO =================
-chao = place_meeting(x, y + 1, colisor);
-// ================= COYOTE TIME =================
-if (chao)
-{
-    coyote_timer = coyote_time_max;
-}
-else
-{
-    if (coyote_timer > 0)
-        coyote_timer--;
-}
-// ================= DIREÇÃO =================
-if (key_left)  facing = -1;
-if (key_right) facing =  1;
+key_run = keyboard_check(vk_shift) || keyboard_check(ord("K"));;
 
 // ================= MOVIMENTO HORIZONTAL =================
-if (!(global.current_world == 1 && charging))
-{
-    var accel;
-    var max_speed;
 
-   // ================= MOVIMENTO HORIZONTAL =================
 var accel;
 var max_speed;
 
-if (global.current_world == 0 && key_run)
+if (global.current_world == 0 && run_bar > 0)
 {
-    // Run só no World 0
     accel = run_accel;
-    max_speed = run_speed;
+    
+    var run_ratio = run_bar / run_bar_max;
+    max_speed = lerp(run_speed_min, run_speed_max, run_ratio);
 }
 else
 {
-    // World 1 sempre usa velocidade normal
     accel = normal_accel;
     max_speed = normal_speed;
 }
 
+if (!(global.current_world == 1 && (charging || pinball_mode)))
+{
     if (key_left)
         velh -= accel;
 
@@ -214,33 +136,222 @@ else
 
     velh = clamp(velh, -max_speed, max_speed);
 }
-else
-{
-    // trava movimento enquanto carrega
-    velh = 0;
-}
+// ================= RUN BAR =================
 if (global.current_world == 0)
 {
-    colisor = [obj_solid_w0, obj_breakable, _layer];
+    
+    // SEGURANDO BOTÃO DE CORRER
+    if (key_run)
+    {
+        run_charging = true;
+        
+        run_bar += run_charge_rate;
+        run_bar = clamp(run_bar, 0, run_bar_max);
+    }
+    else
+    {
+        run_charging = false;
+        
+        run_bar -= run_decay;
+        run_bar = max(run_bar, 0);
+    }
+    
 }
-else
+// ================= LARGADA (spr_run3) =================
+if (global.current_world == 0)
 {
-    colisor = [obj_solid_w1, obj_breakable, _layer2];
+    // Checa se está carregando o run, parado e no chão
+    if (run_charging && !key_left && !key_right && chao)
+    {
+        if (sprite_index != spr_player_run3) // só seta se ainda não estiver
+        {
+            sprite_index = spr_player_run3;
+            image_speed = 0.8;
+            override_anim = true; // bloqueia scr_player_animation temporariamente
+        }
+    }
+    else
+    {
+        // Quando largada termina, libera animação normal
+        override_anim = false;
+    }
 }
-// ================= COLISAO =================
 
-// Aplica gravidade apenas se estiver caindo
-if (!chao)
+// ================= PULO =================
+if (global.current_world == 0)
 {
-    if (velv < max_velv)
-        velv += grav;
+ if (key_jump_press && chao && coyote_timer > 0)
+{
+    velv = -jump_force;
+    coyote_timer = 0;
+
+    audio_play_sound(S_jump, 1, false);
+
+    // cria fumaça no pé do player
+    var fx = x + irandom_range(-3,3);
+    var fy = y + 6;
+
+    instance_create_layer(fx, fy, "Instances_1", obj_fumaca_pulo);
+
+    // Stretch ao sair do chão
+    hit_target_x = 0.85;
+    hit_target_y = 1.25;
+    hit_timer = 8;
+}
+}else
+{
+    // ===== PINBALL CHARGE =====
+    
+    if (key_jump_press && chao)
+    {
+        charging = true;
+       
+    }
+
+    if (charging && key_jump_hold)
+    {
+        run_bar += run_charge_rate * 2;
+        run_bar = clamp(run_bar,0,run_bar_max);
+
+        sprite_index = spr_player_jumpchar;
+        image_speed = 1;
+        override_anim = true;
+    }
+
+ if (charging && key_jump_release)
+{
+    charging = false;
+
+    var ratio = run_bar / run_bar_max;
+
+    pinball_speed = lerp(pinball_min,pinball_max,ratio);
+
+var dir = facing;
+
+// escolher direção
+if (key_left)  dir = -1;
+if (key_right) dir = 1;
+
+// aplicar pinball apenas horizontal
+velh = dir * pinball_speed;
+velv = -pinball_speed * 0.6; // pequeno impulso para cima
+
+    pinball_mode = true;
+
+    sprite_index = spr_player_cup;
+    image_index = 0;
+    image_speed = 1;
+}
+}
+
+//Tiro
+if (!chao && key_attack && !shot_in_air && run_bar > 20)
+{
+    var enemy = instance_nearest(x, y, obj_enemy_parent);
+
+    if (enemy != noone)
+    {
+        // checar se inimigo está na frente
+        if ((enemy.x > x && facing == 1) || (enemy.x < x && facing == -1))
+        {
+            shot_in_air = true;
+            run_bar -= 20;
+
+            sprite_index = spr_player_shoot;
+            image_index = 0;
+            image_speed = 1;
+
+// efeito visual do tiro
+// destruir efeito ao disparar
+if (instance_exists(shoot_fx))
+{
+    with (shoot_fx) instance_destroy();
+    shoot_fx = noone;
+}
+            var bullet = instance_create_layer(x + facing*10, y - 4, layer, obj_projectile);
+
+            bullet.direction = point_direction(x, y, enemy.x, enemy.y);
+            bullet.speed = 15;
+        }
+    }
+	if (shoot_fx == noone)
+{
+    shoot_fx = instance_create_layer(x, y, "Instances_1", obj_shoot_fx);
+    shoot_fx.owner = id;
+}
+}
+
+// ================= TROCA DE MUNDO =================
+if (switch_cooldown > 0)
+    switch_cooldown--;
+
+if (keyboard_check_pressed(ord("E")) && can_switch && switch_cooldown <= 0)
+{
+    // Desativa habilidades ativas
+    pinball_mode = false;
+    charging = false;
+    velh = 0;
+    velv = 0;
+
+    // Troca de mundo
+    global.current_world = 1 - global.current_world;
+
+    switch_cooldown = 15;
+    scr_glitch_effect();
+    scr_update_world_visual();
+}
+
+// ================= COLISÃO =================
+scr_player_collision();
+
+// ================= ANIMAÇÕES =================
+scr_player_animation();
+// ================= EFEITO PRONTO PARA ATIRAR =================
+if (sprite_index == spr_jump && !shot_in_air)
+{
+    if (shoot_fx == noone)
+    {
+        shoot_fx = instance_create_layer(x, y, "Instances_1", obj_shoot_fx);
+        shoot_fx.owner = id;
+    }
 }
 else
 {
-    // Só zera se estiver caindo
-    if (velv > 0)
-        velv = 0;
+    if (instance_exists(shoot_fx))
+    {
+        with (shoot_fx) instance_destroy();
+        shoot_fx = noone;
+    }
 }
+// ================= COYOTE TIME =================
+if (chao)
+{
+    coyote_timer = coyote_time_max;
+}
+else
+{
+    if (coyote_timer > 0)
+        coyote_timer--;
+}
+if (chao)
+{
+    shot_in_air = false;
+}
+// ================= DIREÇÃO =================
+if (key_left)  facing = -1;
+if (key_right) facing =  1;
+
+
+// ================= GASTAR BARRA =================
+if (global.current_world == 0)
+{
+    if (abs(velh) > normal_speed)
+    {
+        run_bar -= 0.5;
+        run_bar = max(run_bar,0);
+    }
+}
+
 // ================= QUEBRAR BLOCO CORRENDO =================
     var dir = sign(velh);
 if (global.current_world == 0 && key_run && abs(velh) >= run_speed - 1)
@@ -262,62 +373,7 @@ if (global.current_world == 0 && key_run && abs(velh) >= run_speed - 1)
         }
     }
 }
-// ================= CABEÇA =================
-if (global.current_world == 1) // 🔥 só funciona no Mundo 1
-{
-    if (!head_stuck && velv < 0)
-    {
-        if (place_meeting(x, y - 1, colisor))
-        {
-            velv = 0;
-            head_stuck = true;
-            head_stuck_timer = 30;
-        }
-    }
-}
 
-// ================= PRESO NO TETO =================
-if (head_stuck)
-{
-    velv = 0;
-    velh = 0;
-
-    head_stuck_timer--;
-
-    sprite_index = spr_player_cup;
-    image_index = 0;
-    image_speed = 1;
-    override_anim = true;
-
-    if (head_stuck_timer <= 0)
-    {
-        head_stuck = false;
-        velv = 2;
-    }
-}
-else
-{
-    // ================= GRAVIDADE =================
-    if (!chao)
-    {
-        if (velv < max_velv)
-            velv += grav;
-    }
-}
-
-var was_on_ground = chao;
-move_and_collide(velh, 0 ,colisor, 4);
-move_and_collide(0, velv, colisor, 12);
-// Atualiza chão depois de mover
-chao = place_meeting(x, y + 1, colisor);
-
-// Detecta aterrissagem
-if (!was_on_ground && chao)
-{
-    hit_target_x = 1.3;
-    hit_target_y = 0.7;
-    hit_timer = 10;
-}
 
 // ===================================
 // Atualizar Stretch & Squash
@@ -362,52 +418,3 @@ if (glitch_timer > 0)
 {
     glitch_timer--;
 }
-
-// Flip horizontal
-image_xscale = facing;
-// ===============================
-// ANIMAÇÕES
-// ===============================
-
-image_xscale = facing;
-
-if (!override_anim && !is_dead)
-{
-    if (!chao)
-    {
-        if (velv < 0)
-        {
-            sprite_index = spr_jumpup;   // Subindo
-        }
-        else
-        {
-            sprite_index = spr_jump;     // Caindo
-        }
-    }
-    else
-    {
-        if (abs(velh) < 0.1)
-        {
-            sprite_index = spr_player_idle;
-        }
-        else
-{
-    var speed_ratio;
-
-    if (global.current_world == 0 && key_run)
-    {
-        sprite_index = spr_run2;
-        speed_ratio = abs(velh) / run_speed;
-    }
-    else
-    {
-        sprite_index = spr_run;
-        speed_ratio = abs(velh) / normal_speed;
-    }
-
-   var target_speed = clamp(speed_ratio, 0.1, 1);
-image_speed = lerp(image_speed, target_speed, 0.2);
-}
-	}
-}
-

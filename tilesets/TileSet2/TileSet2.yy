@@ -1,7 +1,12 @@
 {
   "$GMTileSet":"v1",
   "%Name":"TileSet2",
-  "autoTileSets":[],
+  "autoTileSets":[
+    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":false,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[
+        16,35,34,24,20,103,38,106,21,23,102,107,37,93,92,88,15,99,85,65,2,57,58,51,17,86,100,52,30,72,71,66,
+        19,63,1,90,3,91,31,105,29,104,5,62,33,64,60,
+      ],},
+  ],
   "macroPageTiles":{
     "SerialiseHeight":0,
     "SerialiseWidth":0,

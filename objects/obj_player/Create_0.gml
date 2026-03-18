@@ -1,6 +1,6 @@
 
 #region CREATE EVENT
-
+mask_index = spr_player_mask;
 enum PlayerState
 {
     NORMAL,
@@ -18,6 +18,8 @@ is_running = false;
 
 facing = 1; // 1 direita | -1 esquerda
 
+override_anim = false;
+is_dead = false; // se não tiver
 // =====================================
 // ============ HIT EFFECTS ============
 // =====================================
@@ -57,7 +59,7 @@ max_velh = 12;      // você pode ajustar depois
 max_velv = 12;
 
 grav = 0.3;
-jump_force =9.5;
+jump_force =6.5;
 // ================= COLISÃO =================
 var _layer = layer_tilemap_get_id("Tiles_World0");
 colisor = [obj_solid_w0, _layer];
@@ -112,6 +114,31 @@ if (!variable_global_exists("g_show_coletavel"))
 	is_transitioning = false;
     next_room = noone;
 	
+
+// ================= RUN BAR =================
+run_bar = 0;
+run_bar_max = 100;
+
+run_charge_rate = 1.2;   // velocidade que carrega
+run_decay = 0.6;         // velocidade que descarrega
+
+run_speed_min = 4;
+run_speed_max = 12;
+
+run_charging = false;
+run_start_boost = false;
+
+// ================= PINBALL =================
+pinball_mode = false;
+
+pinball_speed = 0;
+
+pinball_min = 8;
+pinball_max = 36;
+
+shot_in_air = false;
+shoot_pending = false;
+shoot_fx = noone;
 
 
 

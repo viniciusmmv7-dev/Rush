@@ -1,7 +1,7 @@
 target = obj_player;
 
-view_w = 640;
-view_h = 360;
+view_w = 740;
+view_h = 460;
 
 mode = "player";
 drag_speed = 0.08;
@@ -29,4 +29,5 @@ view_set_hport(0, display_get_height());
 shake_power = 0;
 shake_decay = 0.85;
 shake_intensity = 0;
+
 

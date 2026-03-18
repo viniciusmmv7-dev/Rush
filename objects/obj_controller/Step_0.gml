@@ -5,40 +5,51 @@ if (keyboard_check_pressed(vk_f11))
 // =================
 // ATIVAR COLISOES POR MUNDO
 // =================
-with (obj_solid_w0)
-{
-    active = (global.current_world == 0);
-    visible = (global.current_world == 0);
-}
-
-with (obj_solid_w1)
-{
-    active = (global.current_world == 1);
-    visible = (global.current_world == 1);
-}
 
 // =================
 // PARALLAX
 // =================
+
 var cam = view_camera[0];
 var cam_x = camera_get_view_x(cam);
 var cam_y = camera_get_view_y(cam);
 
+// WORLD 0
 if (global.current_world == 0)
 {
-    layer_set_visible(layer_bg_parallax0, true);
-    layer_set_visible(layer_bg_parallax1, false);
+    layer_set_visible(layer_p0_1, true);
+    layer_set_visible(layer_p0_2, true);
+    layer_set_visible(layer_p0_3, true);
+    layer_set_visible(layer_p0_4, true);
 
-    layer_x(layer_bg_parallax0, cam_x * parallax0_x);
-    layer_y(layer_bg_parallax0, cam_y * parallax0_y);
+    layer_set_visible(layer_p1_1, false);
+    layer_set_visible(layer_p1_2, false);
+    layer_set_visible(layer_p1_3, false);
+    layer_set_visible(layer_p1_4, false);
+
+    layer_x(layer_p0_1, cam_x * parallax_1);
+    layer_x(layer_p0_2, cam_x * parallax_2);
+    layer_x(layer_p0_3, cam_x * parallax_3);
+    layer_x(layer_p0_4, cam_x * parallax_4);
 }
+
+// WORLD 1
 else
 {
-    layer_set_visible(layer_bg_parallax0, false);
-    layer_set_visible(layer_bg_parallax1, true);
+    layer_set_visible(layer_p0_1, false);
+    layer_set_visible(layer_p0_2, false);
+    layer_set_visible(layer_p0_3, false);
+    layer_set_visible(layer_p0_4, false);
 
-    layer_x(layer_bg_parallax1, cam_x * parallax1_x);
-    layer_y(layer_bg_parallax1, cam_y * parallax1_y);
+    layer_set_visible(layer_p1_1, true);
+    layer_set_visible(layer_p1_2, true);
+    layer_set_visible(layer_p1_3, true);
+    layer_set_visible(layer_p1_4, true);
+
+    layer_x(layer_p1_1, cam_x * parallax_1);
+    layer_x(layer_p1_2, cam_x * parallax_2);
+    layer_x(layer_p1_3, cam_x * parallax_3);
+    layer_x(layer_p1_4, cam_x * parallax_4);
 }
 
 // =================

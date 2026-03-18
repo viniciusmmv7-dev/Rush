@@ -10,7 +10,7 @@ var bg_layer = layer_get_id("Background"); // nome da sua layer
 
 if (global.current_world == 0)
 {
-    layer_background_sprite(bg_layer, fundo_0);
+    layer_background_sprite(bg_layer, BG_W0_P0);
 }
 else
 {
